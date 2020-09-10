@@ -1,10 +1,9 @@
 # Welcome to the sonder wiki!
 
 ## Content
- * [Introduction](dfas)
- * [Server configuartion](dfas)
- * [Client configuartion](dfas)
- * [Events](dfas)
- * [Protocols](dfas)
- * [Built In protocols](dfas)
-> * [RPC protocol](dfas)
+ * [Introduction](https://github.com/tix320/sonder/wiki/Introduction)
+ * [Configuartion](https://github.com/tix320/sonder/wiki/Configuration)
+ * Events (in progress)
+ * Protocols (in progress)
+ * Built in protocols (in progress)
+> * RPC protocol (in progress)
