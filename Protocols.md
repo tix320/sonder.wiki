@@ -94,5 +94,5 @@ public interface CertainReadableByteChannel extends ReadableByteChannel {
 
 There are several implementations of this channel, which you can use.
 * **ReadableByteArrayChannel** - Wrapper of byte array.
-* **LimitedReadableByteChannel** - Wrapper of any **ReadableByteChannel**.
+* **LimitedReadableByteChannel** - Wrapper of any **java.nio.channels.ReadableByteChannel**.
 * **EmptyReadableByteChannel** - Empty channel.
