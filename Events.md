@@ -8,7 +8,7 @@ The method returns **_Observable_** for handling events. If you familiar with re
 
 ### Client side events
 
-There are two events related to connection establishment and closing, **ConnectionEstablishedEvent** and **ConnectionClosedEvent** respectively.
+There are two core events related to connection establishment and closing, **ConnectionEstablishedEvent** and **ConnectionClosedEvent** respectively.
 
 ```java
 SonderClient sonderClient = ...;
@@ -24,7 +24,7 @@ sonderClient.onEvent(ConnectionClosedEvent.class).subscribe(event-> {
 
 ### Server side events
 
-There are two events related to client connection establishment and closing, **NewClientConnectionEvent** and **ClientConnectionClosedEvent** respectively.  
+There are two core events related to client connection establishment and closing, **NewClientConnectionEvent** and **ClientConnectionClosedEvent** respectively.  
 Events are also contain the id of client.
 
 ```java
