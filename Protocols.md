@@ -36,9 +36,14 @@ public interface TransferTunnel {
 
 ### Transfer
 
-Transfers are represented by **headers ** and **content**.  
+Transfers are represented by **headers** and **content**.  
 Headers - interface **_com.github.tix320.sonder.api.common.communication.Headers_**.  
 Content is a byte channel **_com.github.tix320.sonder.api.common.communication.CertainReadableByteChannel_**.  
+
+
+There are two implementations of transfer, which you can use.
+* **ChannelTransfer** - **Headers** + **CertainReadableByteChannel**.
+* **StaticTransfer** - **Headers** + **byte[]**.
 
 #### Headers
 
@@ -60,7 +65,7 @@ headers.getNumber("myHeader1"); // throws RuntimeException
 
 ```
 
-#### Content
+#### Content (CertainReadableByteChannel)
 
 Content is a any binary data as a channel with known length.
 
