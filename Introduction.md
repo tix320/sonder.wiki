@@ -11,7 +11,8 @@ It's implemented over NIO encapsulating low-level work of selectors and some byt
 ![](https://github.com/tix320/sonder/blob/master/.github/wiki/sonder_diagram.svg).
 
 ###  Base Protcol
-This is specific socket layer byte protocol, which doesn't matter for you (a user).
+This is specific socket layer byte protocol, which doesn't matter for you (a user).  
+_**Note**: The protocol does not contain any Java-specific stuff, so can be implemented a client library in any language. At the moment, only **java to java** communication is possible._
 
 ###  Custom Protcols
 
