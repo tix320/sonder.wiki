@@ -9,7 +9,7 @@ public interface Protocol {
 
 	void handleIncomingTransfer(Transfer transfer) throws IOException;
 
-	void destroy();
+	void reset();
 
 	String getName();
 }
@@ -17,10 +17,17 @@ public interface Protocol {
 
 Each incoming or outgoing packets we are call a **_transfer_**, representing by interface **_com.github.tix320.sonder.api.common.communication.Transfer_**. 
 
-* **init** - This method is called on server/client instance start for protocol initialization, **TransferTunnel** is used for sending transfers, **EventListener** described in [Events](https://github.com/tix320/sonder/wiki/Events).
+* **init** - This method will be called once on server/client instance creation for some protocol initialization, **TransferTunnel** is used for sending transfers, **EventListener** described in [Events](https://github.com/tix320/sonder/wiki/Events).
 * **handleIncomingTransfer** - handler function for incoming transfers of this protocol.
-* **destroy** - This method will be called on server/client instance close or connection lost for some cleanup.
+* **reset** - This method will be called on server/client instance close or connection lost for some cleanup. Here you need to reset protocol to state, so that can work properly after reconnect.
 * **getName** - Returns the name of this protocol. Protocol name must be unique in server/client instance scope.
+
+
+***
+
+_**Important:**_ Protocol implementation must be a thread safe, because any method can be called in any thread at the any time.
+
+***
 
 
 ### Transfer Tunnel
@@ -101,3 +108,60 @@ There are several implementations of this channel, which you can use.
 * **ReadableByteArrayChannel** - Wrapper of byte array.
 * **LimitedReadableByteChannel** - Wrapper of any **java.nio.channels.ReadableByteChannel**.
 * **EmptyReadableByteChannel** - Empty channel.
+
+### Protocol example
+Bellow a complete example of plain text protocol.
+```java
+import java.io.IOException;
+import java.nio.charset.Charset;
+
+import com.github.tix320.sonder.api.common.communication.*;
+import com.github.tix320.sonder.api.common.event.EventListener;
+
+public class TextProtocol implements Protocol {
+
+	private TransferTunnel transferTunnel;
+
+	@Override
+	public void init(TransferTunnel transferTunnel, EventListener eventListener) {
+		this.transferTunnel = transferTunnel; // hold transferTunnel for transfers sending in the future
+	}
+
+	public void sendText(String text, long clientId) {
+		Charset charset = Charset.defaultCharset();
+
+		byte[] bytes = text.getBytes(charset); // convert string to bytes by current charset
+
+		Headers headers = Headers.builder().header(Headers.DESTINATION_ID, clientId) // specify destination client id
+				.header("charset", charset.name()) // specify charset to help decoding on other side
+				.build();
+
+		Transfer transfer = new StaticTransfer(headers, bytes);
+
+		transferTunnel.send(transfer);
+	}
+
+	@Override
+	public void handleIncomingTransfer(Transfer transfer) throws IOException {
+		Headers headers = transfer.getHeaders();
+		String charset = headers.getNonNullString("charset"); // Get the charset for decoding content
+
+		byte[] bytes = transfer.channel().readAll(); // read all content to byte array
+
+		String text = new String(bytes, charset); // convert bytes to string according to charset
+
+		System.out.println(text);
+	}
+
+	@Override
+	public void reset() {
+
+	}
+
+	@Override
+	public String getName() {
+		return "text-protocol";
+	}
+}
+
+```
