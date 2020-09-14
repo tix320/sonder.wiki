@@ -188,3 +188,37 @@ public final class EndpointClientIdInjector implements EndpointExtraArgInjector<
 	}
 }
 ```
+
+## Configuration
+
+To create RPC protocol instance you need **_com.github.tix320.sonder.api.common.rpc.RPCProtocolBuilder_**.  
+But for server and client instances builders are different, so you can get builder by _**SonderClient.getRPCProtocolBuilder()**_ and _**SonderServer.getRPCProtocolBuilder()**_.
+
+```java
+RPCProtocolBuilder builder = SonderServer.getRPCProtocolBuilder();
+```
+
+Methods of builder:  
+* registerOriginInterfaces(Class<?>... classes) - Register origin interfaces annotated with **@Origin**.
+* registerEndpointClasses(Class<?>... classes) - Register endpoint classes annotated with **@Endpoint**.
+* registerEndpointInstances(List<Object> instances) - Register already created endpoint class instances.
+* scanOriginPackages(String... packagesToScan) - Scan packages and retrieve origin interfaces annotated with **@Origin**.
+* scanEndpointPackages(String... packagesToScan) - Scan packages and retrieve endpoint classes annotated with **@Endpoint**.
+* scanEndpointPackages(List<String> packagesToScan, Function<Class<?>, Object> factory) - The same as previous with instance custom factory.
+* processOriginInstances(Consumer<Map<Class<?>, Object>> consumer) - Function to apply already registered origin interface instances. So you need call this after all origin interface registrations. 
+* registerOriginExtraArgExtractor(OriginExtraArgExtractor<?, ?>... extractors) - Register extra arg extractor for origins specified above [Extra Parameters](#extra-parameters).
+* registerEndpointExtraArgInjector(EndpointExtraArgInjector<?, ?>... injectors) - Register extra arg injector for endpoints specified above [Extra Parameters](#extra-parameters).
+
+Example:
+```java
+RPCProtocol protocol = SonderServer.getRPCProtocolBuilder()
+	.scanOriginPackages("my.origin.package")
+	.scanEndpointPackages(List.of("my.endpoint.package"), clazz -> createInstanceOfClass(clazz))
+	.processOriginInstances(System.out::println)
+	.registerEndpointExtraArgInjector(new MyExtraArgInjector())
+	.build();
+
+SonderServer sonderServer = SonderServer.forAddress(new InetSocketAddress(8888))
+	.registerProtocol(protocol)
+	.build();
+```
