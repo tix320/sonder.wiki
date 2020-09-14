@@ -100,6 +100,7 @@ In that case both sides must annotate method with _**com.github.tix320.sonder.ap
 
 ```java
 @Origin
+@Subscription
 Observable<Integer> subscribeToNews();
 ```
 
@@ -111,6 +112,7 @@ Observable<Integer> subscribeToNews();
 import com.github.tix320.kiwi.api.reactive.publisher.Publisher;
 
 @Endpoint("sendString")
+@Subscription
 public Observable<Integer> subscribeToNews() {
 	Publisher<Integer> publisher = Publisher.simple();
 
@@ -143,3 +145,46 @@ myOrigin.subscribeToNews().subscribe(number -> {
 ```
 
 ### Extra parameters
+In RPC protocol to send request to certain client, you need specify clientId in method call, adding parameter with type **long** and annotate it with **@ClientId**.
+```java
+@Origin
+MonoObservable<Integer> sendString(String s, @ClientId long clientId);
+```
+***
+_**NOTE**:_ On the server side, origin method's **clientId** parameter is required for obvious reasons.
+
+***
+
+In endpoints you can inject source clientId similary.
+```java
+@Endpoint
+public int sendString(String s, @ClientId long sourceClientId) {
+	System.out.printf("Received from %s: %s", sourceClientId, s);
+	return s.length();
+}
+```
+
+The @ClientId parameter is not part of transfer content in both cases, so we are call it **extra paramter**.  
+You can define your own custom extra parameters by implementing interfaces _**com.github.tix320.sonder.api.common.rpc.extra.OriginExtraArgExtractor**_ and _**com.github.tix320.sonder.api.common.rpc.extra.EndpointExtraArgInjector**_ for origins and endpoints respectievly.  
+Below is implementation of **ClientId** extra param for endpoint:
+```java
+import java.lang.reflect.Method;
+
+import com.github.tix320.sonder.api.common.communication.Headers;
+import com.github.tix320.sonder.api.common.rpc.extra.ClientID;
+import com.github.tix320.sonder.api.common.rpc.extra.EndpointExtraArgInjector;
+import com.github.tix320.sonder.api.common.rpc.extra.ExtraParamDefinition;
+
+public final class EndpointClientIdInjector implements EndpointExtraArgInjector<ClientID, Long> {
+
+	@Override
+	public ExtraParamDefinition<ClientID, Long> getParamDefinition() {
+		return new ExtraParamDefinition<>(ClientID.class, long.class, false);
+	}
+
+	@Override
+	public Long extract(Method method, ClientID annotation, Headers headers) {
+		return headers.getNonNullLong(Headers.SOURCE_ID);
+	}
+}
+```
