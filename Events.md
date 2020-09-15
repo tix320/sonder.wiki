@@ -49,4 +49,4 @@ sonderServer.getEventListener().on(ClientConnectionClosedEvent.class).subscribe(
 });
 ```
 
-### Next -> [Protocols](../Protocols)
+### Next -> [Protocols](../wiki/Protocols)
