@@ -168,4 +168,4 @@ public class TextProtocol implements Protocol {
 
 ```
 
-### Next -> [Built-In Protocols](../Built-In-Protocols)
+### Next -> [Built-In Protocols](../wiki/Built-In-Protocols)
