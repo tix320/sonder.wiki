@@ -67,4 +67,4 @@ It remains only to connect to the server.
 sonderClient.connect();
 ```
 
-### Next -> [Events](../Events)
+### Next -> [Events](../wiki/Events)
