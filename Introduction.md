@@ -12,7 +12,13 @@ It's implemented over NIO encapsulating low-level work of selectors and some byt
 
 ###  Base Protcol
 This is specific socket layer byte protocol, which doesn't matter for you (a user).  
+
+***
+
 _**Note**: The protocol does not contain any Java-specific stuff, so can be implemented a client library in any language. At the moment, only **java to java** communication is possible._
+
+***
+
 
 ###  Custom Protcols
 
@@ -23,3 +29,5 @@ On the diagramm you can see, that server supports **three** protocols for incomi
 ### Communication
 The server and the clients are equal in the communication, but you can define your protocol as you want and in different ways on each end.
 There are also exists redirection on server, so client can send packet to another client without explicit server mediation. It means clients can communicate with some defined protocol, which server does not support.
+
+### Next -> [Configuration](../Configuration)
