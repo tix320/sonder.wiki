@@ -30,4 +30,4 @@ On the diagramm you can see, that server supports **three** protocols for incomi
 The server and the clients are equal in the communication, but you can define your protocol as you want and in different ways on each end.
 There are also exists redirection on server, so client can send packet to another client without explicit server mediation. It means clients can communicate with some defined protocol, which server does not support.
 
-### Next -> [Configuration](../Configuration)
+### Next -> [Configuration](../wiki/Configuration)
