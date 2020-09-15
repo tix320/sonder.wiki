@@ -167,3 +167,5 @@ public class TextProtocol implements Protocol {
 }
 
 ```
+
+### Next -> [Built-In Protocols](../Built-In-Protocols)
