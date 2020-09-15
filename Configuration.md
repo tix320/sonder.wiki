@@ -66,3 +66,5 @@ It remains only to connect to the server.
 ```java
 sonderClient.connect();
 ```
+
+### Next -> [Events](../Events)
