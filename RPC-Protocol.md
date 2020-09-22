@@ -145,15 +145,11 @@ myOrigin.subscribeToNews().subscribe(number -> {
 ```
 
 ### Extra parameters
-In RPC protocol to send request to certain client, you need specify clientId in method call, adding parameter with type **long** and annotate it with **@ClientId**.
+On the server side to send request to certain client, you need specify clientId in method call, adding parameter with type **long** and annotate it with **@ClientId**.
 ```java
 @Origin
 MonoObservable<Integer> sendString(String s, @ClientId long clientId);
 ```
-***
-_**NOTE**:_ On the server side, origin method's **clientId** parameter is required for obvious reasons.
-
-***
 
 In endpoints you can inject source clientId similary.
 ```java
