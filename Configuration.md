@@ -17,11 +17,11 @@ SonderServerBuilder sonderServerBuilder = SonderServer.forAddress(new InetSocket
 Methods of builder:  
 * workersCoreCount(int count) - specify threds pool's core count for processing connections and packets.
 * contentTimeoutDurationFactory(LongFunction<Duration> factory) - timeout factory for incoming packets that will be dropped if the protocol has not had time to process them.
-* registerProtocol(Protocol protocol) - register some protocol for communication. **Can be called multiple times.**
+* registerProtocol(ServerSideProtocol protocol) - register some protocol for communication. **Can be called multiple times.**
 
 Example:
 ```java
-Protocol protocol = ...; // your protocol or some built-in protocol.
+ServerSideProtocol protocol = ...; // your protocol or some built-in protocol.
 
 SonderServer sonderServer = SonderServer.forAddress(new InetSocketAddress(8888))
 	.contentTimeoutDurationFactory(contentLength -> Duration.ofMillis(contentLength / 100)) // default is hard :)
@@ -50,15 +50,15 @@ SonderClientBuilder sonderClientBuilder = SonderClient.forAddress(new InetSocket
 
 Methods of builder:  
 * contentTimeoutDurationFactory(LongFunction<Duration> factory) - timeout factory for incoming packets that will be dropped if the protocol has not had time to process them.
-* registerProtocol(Protocol protocol) - register some protocol for communication. **Can be called multiple times.**
+* registerProtocol(ClientSideProtocol protocol) - register some protocol for communication. **Can be called multiple times.**
 
 Example:
 ```java
-Protocol protocol = ...; // your protocol or some built-in protocol.
+ClientSideProtocol protocol = ...; // your protocol or some built-in protocol.
 
 SonderClient sonderClient = SonderClient.forAddress(new InetSocketAddress("localhost", 8888))
 	.contentTimeoutDurationFactory(contentLength -> Duration.ofMillis(contentLength / 100)) // default is hard :)
-	.registerProtocol(rpcProtocol)
+	.registerProtocol(protocol)
 	.build();
 ```
 
